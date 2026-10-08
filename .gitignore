@@ -1,0 +1,22 @@
+# Datasets
+DeepPCB/
+PCB_DATASET/
+data/data/
+
+# YOLO Runs
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.env
+.venv/
+env/
+miniconda3/
+
+# Virtual Environments
+data/
+
+# System
+.DS_Store
+.streamlit/
