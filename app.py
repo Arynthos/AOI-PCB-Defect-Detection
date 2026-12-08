@@ -81,6 +81,9 @@ def main():
         * spur
         * spurious_copper
         * open
+        * short_deeppcb
+        * mousebite
+        * spur_deeppcb
         * pin_hole
         * copper
         """)

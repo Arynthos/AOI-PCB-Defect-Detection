@@ -13,6 +13,13 @@ Evaluated with `eval_metrics.py` on an RTX 4070 Laptop GPU (8 GB), 640 px input,
 
 Inference speed: about 12 ms per image (about 1.3 ms pre/post-processing included), roughly 80 FPS.
 
+End-to-end latency per image (file read to detections, 100 val images, `benchmark.py`):
+
+| Backend | ms / image |
+|---------|-----------:|
+| PyTorch (`best.pt`) | 23.7 |
+| TensorRT FP32 (`best.engine`) | 17.2 (1.37x faster) |
+
 The checkpoint was picked on the validation split, so the test row is the unbiased figure.
 
 ### Per-class (test split)
@@ -26,9 +33,9 @@ The checkpoint was picked on the validation split, so the test row is the unbias
 | spur | PKU | 0.975 | 0.808 | 0.863 | 0.443 |
 | spurious_copper | PKU | 0.990 | 0.966 | 0.989 | 0.487 |
 | open | DeepPCB | 0.995 | 0.995 | 1.000 | 0.704 |
-| short | DeepPCB | 0.963 | 0.934 | 0.951 | 0.653 |
+| short_deeppcb | DeepPCB | 0.963 | 0.934 | 0.951 | 0.653 |
 | mousebite | DeepPCB | 0.986 | 0.968 | 0.980 | 0.672 |
-| spur | DeepPCB | 0.994 | 0.958 | 0.970 | 0.680 |
+| spur_deeppcb | DeepPCB | 0.994 | 0.958 | 0.970 | 0.680 |
 | copper | DeepPCB | 1.000 | 0.983 | 0.990 | 0.796 |
 | pin_hole | DeepPCB | 0.970 | 0.978 | 0.998 | 0.754 |
 
@@ -36,7 +43,7 @@ The weakest classes are the small PKU `mouse_bite` and `spur` defects (recall ab
 
 ## Setup
 
-- **Dataset:** PKU-Market-PCB and [DeepPCB](https://github.com/tangsanli5201/DeepPCB), merged into 12 classes (the two datasets' labels are kept separate) and split 70/20/10 (1535 / 438 / 220 images, seed 42).
+- **Dataset:** [PKU-Market-PCB](https://robotics.pkusz.edu.cn/resources/dataset/) and [DeepPCB](https://github.com/tangsanli5201/DeepPCB), merged into 12 classes (the two datasets' labels are kept separate; duplicate names get a `_deeppcb` suffix) and split 70/20/10 (1535 / 438 / 220 images, seed 42).
 - **Model:** YOLOv8m fine-tuned from COCO weights, 150 epochs, 640 px, batch 8.
 
 ## Usage

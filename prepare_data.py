@@ -13,7 +13,7 @@ OUTPUT_DIR = os.path.join(BASE, "data")
 
 # Classes
 PKU_CLASSES = ['missing_hole', 'mouse_bite', 'open_circuit', 'short', 'spur', 'spurious_copper']
-DEEPPCB_CLASSES = ['open', 'short', 'mousebite', 'spur', 'copper', 'pin_hole']
+DEEPPCB_CLASSES = ['open', 'short_deeppcb', 'mousebite', 'spur_deeppcb', 'copper', 'pin_hole']
 ALL_CLASSES = PKU_CLASSES + DEEPPCB_CLASSES
 
 random.seed(42)

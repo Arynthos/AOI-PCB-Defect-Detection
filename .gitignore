@@ -18,3 +18,7 @@ miniconda3/
 # System
 .DS_Store
 .streamlit/
+
+# Exported models
+model/*.onnx
+model/*.engine
