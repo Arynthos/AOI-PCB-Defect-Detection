@@ -1,7 +1,7 @@
 # Datasets
 DeepPCB/
 PCB_DATASET/
-data/data/
+data/
 
 # YOLO Runs
 runs/
@@ -14,8 +14,6 @@ __pycache__/
 env/
 miniconda3/
 
-# Virtual Environments
-data/
 
 # System
 .DS_Store

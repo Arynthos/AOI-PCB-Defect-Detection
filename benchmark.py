@@ -4,9 +4,9 @@ import glob
 import os
 
 def main():
-    pt_model_path = r"K:\tmp\Project\runs\detect\runs/aoi\train_yolov8m-3\weights\best.pt"
-    engine_model_path = r"K:\tmp\Project\runs\detect\runs/aoi\train_yolov8m-3\weights\best.engine"
-    test_images_dir = r"K:\tmp\Project\data\data\images\val"
+    pt_model_path = "model/best.pt"
+    engine_model_path = "model/best.engine"
+    test_images_dir = "data/images/val"
     
     # Get a list of up to 100 test images
     image_paths = glob.glob(os.path.join(test_images_dir, "*.jpg"))[:100]

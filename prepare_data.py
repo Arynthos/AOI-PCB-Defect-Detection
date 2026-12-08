@@ -6,9 +6,10 @@ import xml.etree.ElementTree as ET
 import cv2
 
 # --- Configuration ---
-PKU_DIR = r"K:\tmp\Project\PCB_DATASET"
-DEEPPCB_DIR = r"K:\tmp\Project\DeepPCB\PCBData"
-OUTPUT_DIR = r"K:\tmp\Project\data\data"
+BASE = os.path.dirname(os.path.abspath(__file__))
+PKU_DIR = os.path.join(BASE, "PCB_DATASET")
+DEEPPCB_DIR = os.path.join(BASE, "DeepPCB", "PCBData")
+OUTPUT_DIR = os.path.join(BASE, "data")
 
 # Classes
 PKU_CLASSES = ['missing_hole', 'mouse_bite', 'open_circuit', 'short', 'spur', 'spurious_copper']
@@ -185,7 +186,7 @@ def main():
     print("Writing test split...")
     write_dataset(test_data, 'test')
     
-    yaml_content = f"""path: .
+    yaml_content = f"""path: data
 train: images/train
 val: images/val
 test: images/test

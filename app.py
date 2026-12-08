@@ -6,7 +6,7 @@ from ultralytics import YOLO
 import io
 
 # Custom CSS for modern design
-st.set_page_config(page_title="AOI System", page_icon="🔍", layout="wide")
+st.set_page_config(page_title="AOI Defect Detection System", page_icon="🔍", layout="wide")
 
 st.markdown("""
 <style>

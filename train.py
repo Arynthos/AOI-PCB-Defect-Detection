@@ -5,10 +5,10 @@ def main():
     # Load a pretrained model
     model = YOLO("yolov8m.pt")
     
-    print("Starting training on AOI Dataset...")
+    print("Starting training on the AOI dataset...")
     # Train the model
     results = model.train(
-        data=r"K:\tmp\Project\data\data\data.yaml",
+        data="data/data.yaml",
         epochs=150,
         imgsz=640,
         batch=8,           # Strictly 8 for 8GB VRAM constraint
